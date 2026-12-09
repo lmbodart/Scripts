@@ -59,10 +59,8 @@ def obtener_location_in_mesh(dir_geo):
         pass
     return 0.0, 0.0, 0.0
 
-
 loc_x, loc_y, loc_z = obtener_location_in_mesh(dir_geo)
 
-# Geometría formateada con llaves duplicadas para Python
 bloque_geom = f"""geometry
 {{
     {arch_surf.name}
@@ -144,12 +142,12 @@ addLayersControls
     {{
         wall
         {{
-            nSurfaceLayers 3;
+            nSurfaceLayers 4;
         }}
     }}
-    expansionRatio 1.2;
-    finalLayerThickness 0.8;
-    minThickness 0.4;
+    expansionRatio 1.15;
+    finalLayerThickness 0.5;
+    minThickness 0.2;
     nGrow 0;
     featureAngle 130;
     slipFeatureAngle 30;

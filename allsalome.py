@@ -13,9 +13,7 @@ dir_foam = dir_mesh / "foam"
 import numpy as np
 import vtk
 
-# ---------------------------------------------------------------------------
 # PARÁMETROS DE DETECCIÓN DE TAPAS (inlet/outlets)
-# ---------------------------------------------------------------------------
 FAC_BUSQUEDA = 3.0          # radio de búsqueda de semillas = FAC_BUSQUEDA * radio inscrito
 TOL_ANG      = 10.0         # grados máx. entre la normal de una cara y la de la semilla
 TOL_PLANO    = 0.15         # distancia máx. al plano de la semilla, en unidades de radio
@@ -72,9 +70,7 @@ def leer_centerline(ruta):
         objetivos.append((f"outlet_{len(vistos)}", p, tg, rad))
     return objetivos
 
-# ---------------------------------------------------------------------------
-# DETECCIÓN DE TAPAS POR CRECIMIENTO DE REGIÓN (numpy puro, sin SALOME)
-# ---------------------------------------------------------------------------
+# DETECCIÓN DE TAPAS POR CRECIMIENTO DE REGIÓN
 from collections import defaultdict
 
 
@@ -198,8 +194,8 @@ smesh.SetName(m_princ, arch_stl.stem)
 # REMALLADO 2D CON NETGEN
 algo_2d = m_princ.Triangle(smeshBuilder.NETGEN_2D, geom=None)
 netgen_2d_params = algo_2d.Parameters()
-netgen_2d_params.SetMaxSize(0.2)
-netgen_2d_params.SetMinSize(0.2)
+netgen_2d_params.SetMaxSize(0.15)
+netgen_2d_params.SetMinSize(0.15)
 
 # EJECUTAR REMALLADO
 print("Ejecutando NETGEN 2D...")

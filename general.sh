@@ -53,7 +53,7 @@ ARCH_VTK1=$(find "$DIR_GEO" -maxdepth 1 -type f -name "*model*.vtk" | head -n 1)
 NAME_VTK1=$(basename "$ARCH_VTK1")
 NAME_VTK2="${NAME_VTK1//model/closed}"
 ARCH_VTK2="$DIR_MESH/$NAME_VTK2"
-PARAM_BSIR=0.2
+PARAM_BSIR=0.15
 
 # Recorte de extremos
 ARCH_VTK_REC="$DIR_MESH/${NAME_VTK1/model/clipped}"
@@ -63,7 +63,7 @@ python3 "$DIR_SCRIPT/clip_vtk.py" "$ARCH_VTK1" "$ARCH_CL" "$ARCH_VTK_REC" --fact
 BioSurfaceIsotropicRemeshing "$ARCH_VTK_REC" "$ARCH_VTK2" -length "$PARAM_BSIR"
 
 # Sellado de tapas
-BioSurfaceHoleFilling "$ARCH_VTK2"
+BioSurfaceHoleFilling "$ARCH_VTK2" -maxNEdges 100000 -maxDiam 1000
 
 # Conversión optimizada de VTK a STL
 python3 -c "
